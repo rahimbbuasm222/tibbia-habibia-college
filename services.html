@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>সেবাসমূহ - তিব্বিয়া হাবিবিয়া কলেজ</title>
+    <style>
+        body { font-family: 'Segoe UI', sans-serif; margin: 0; background: #f4f4f4; }
+        
+        /* হেডার */
+        header { background: #006a4e; color: white; padding: 20px; text-align: center; border-bottom: 5px solid #d35400; }
+        
+        /* মেনুবার */
+        nav { background: #2c3e50; overflow: hidden; margin-bottom: 20px; text-align: center; }
+        nav a { display: inline-block; color: white; padding: 14px 20px; text-decoration: none; font-weight: bold; }
+        nav a:hover { background-color: #ddd; color: black; }
+
+        .container { max-width: 1100px; margin: 0 auto; padding: 20px; }
+
+        /* কার্ড গ্রিড */
+        .service-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        .card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+            border-top: 5px solid #006a4e;
+            transition: transform 0.3s;
+        }
+        .card:hover { transform: translateY(-5px); }
+
+        .icon { font-size: 50px; margin-bottom: 10px; }
+        h3 { color: #006a4e; margin-bottom: 10px; }
+        p { color: #666; line-height: 1.6; }
+
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>তিব্বিয়া হাবিবিয়া কলেজ ও হাসপাতাল, ঢাকা</h1>
+        <p>ইউনানি ও আয়ুর্বেদিক চিকিৎসা শিক্ষা ও স্বাস্থ্যসেবা প্রতিষ্ঠান</p>
+    </header>
+
+    <nav>
+        <a href="/">হোম</a>
+        <a href="/about">আমাদের সম্পর্কে</a>
+        <a href="/admission">ভর্তি তথ্য</a>
+        <a href="/services">সেবাসমূহ</a>
+        <a href="/gallery">গ্যালারি</a> <!-- নতুন যুক্ত করা হলো -->
+        <a href="/result">ফলাফল</a>
+        <a href="/certificate">সার্টিফিকেট</a>
+        <a href="/admin" style="background: #e74c3c;">অ্যাডমিন</a>
+    </nav>
+
+    <div class="container">
+        <h2 style="text-align:center; color:#333; border-bottom: 2px solid #006a4e; display:inline-block;">আমাদের সেবাসমূহ</h2>
+
+        <div class="service-grid">
+            
+            <!-- সার্ভিস ১ -->
+            <div class="card">
+                <div class="icon">🎓</div>
+                <h3>DUMS ও DAMS কোর্স</h3>
+                <p>বাংলাদেশ ইউনানি ও আয়ুর্বেদিক বোর্ডের অধীনে ৪ বছর মেয়াদী ডিপ্লোমা কোর্স এবং ১ বছর ইন্টার্নশিপ করার সুব্যবস্থা।</p>
+            </div>
+
+            <!-- সার্ভিস ২ -->
+            <div class="card">
+                <div class="icon">🏥</div>
+                <h3>বহির্বিভাগ চিকিৎসা সেবা</h3>
+                <p>কলেজ সংলগ্ন হাসপাতালে অভিজ্ঞ হাকীম ও কবিরাজ দ্বারা প্রতিদিন স্বল্পমূল্যে রোগীদের চিকিৎসা প্রদান করা হয়।</p>
+            </div>
+
+            <!-- সার্ভিস ৩ -->
+            <div class="card">
+                <div class="icon">🌿</div>
+                <h3>ভেষজ বাগান ও গবেষণা</h3>
+                <p>শিক্ষার্থীদের পরিচিতির জন্য ক্যাম্পাসে বিশাল ভেষজ বাগান এবং মেডিসিন তৈরির ব্যবহারিক ক্লাস নেওয়া হয়।</p>
+            </div>
+
+            <!-- সার্ভিস ৪ -->
+            <div class="card">
+                <div class="icon">💊</div>
+                <h3>ফ্রি মেডিকেল ক্যাম্প</h3>
+                <p>গরীব ও দুস্থ রোগীদের জন্য প্রতি শুক্রবার বিনামূল্যে চিকিৎসা ও ঔষধ বিতরণ কর্মসূচি পালন করা হয়।</p>
+            </div>
+
+            <!-- সার্ভিস ৫ -->
+            <div class="card">
+                <div class="icon">🚑</div>
+                <h3>ইন্টার্নশিপ প্রোগ্রাম</h3>
+                <p>কোর্স শেষে শিক্ষার্থীদের জন্য নিজস্ব হাসপাতালে ১ বছর মেয়াদী হাতে-কলমে প্রশিক্ষণের ব্যবস্থা।</p>
+            </div>
+
+            <!-- সার্ভিস ৬ -->
+            <div class="card">
+                <div class="icon">📚</div>
+                <h3>সমৃদ্ধ লাইব্রেরি</h3>
+                <p>চিকিৎসা বিজ্ঞানের দুর্লভ বই ও জার্নাল সমৃদ্ধ আধুনিক লাইব্রেরি সুবিধা।</p>
+            </div>
+
+        </div>
+    </div>
+
+    <footer style="background:#222; color:white; text-align:center; padding:20px; margin-top:40px;">
+        <p>© ২০২৫ তিব্বিয়া হাবিবিয়া কলেজ, ঢাকা | সর্বস্বত্ব সংরক্ষিত</p>
+    </footer>
+
+</body>
+</html>

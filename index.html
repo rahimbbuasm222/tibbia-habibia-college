@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>তিব্বিয়া হাবিবিয়া কলেজ ও হাসপাতাল, ঢাকা</title>
+    <style>
+        body { font-family: 'SolaimanLipi', 'Segoe UI', sans-serif; margin: 0; background: #f4f4f4; }
+        
+        /* হেডার ডিজাইন */
+        header { 
+            background: #006a4e; 
+            color: white; 
+            padding: 20px; 
+            text-align: center; 
+            border-bottom: 5px solid #f42a41; 
+        }
+        h1 { margin: 0; font-size: 32px; text-shadow: 1px 1px 2px black; }
+        p { margin: 5px; font-size: 16px; color: #ffeb3b; }
+
+        /* মেনুবার */
+        nav { background: #2c3e50; overflow: hidden; box-shadow: 0 2px 5px rgba(0,0,0,0.2); }
+        nav a { float: left; display: block; color: white; text-align: center; padding: 14px 20px; text-decoration: none; font-weight: bold; transition: 0.3s; }
+        nav a:hover { background-color: #ddd; color: black; }
+
+        /* স্ক্রলিং নিউজ (Marquee) */
+        .scrolling-news { background: #e0f7fa; padding: 10px; color: #006064; font-weight: bold; border-bottom: 1px solid #ddd; }
+
+        /* লেআউট কন্টেইনার */
+        .container { display: flex; max-width: 1200px; margin: 20px auto; gap: 20px; padding: 0 10px; }
+        
+        /* বাম পাশের সাইডবার */
+        .sidebar { 
+            flex: 1; 
+            background: white; 
+            padding: 15px; 
+            border: 1px solid #ddd; 
+            height: fit-content; 
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .sidebar-title { 
+            background: #006a4e; color: white; padding: 8px; 
+            text-align: center; border-radius: 5px; margin-bottom: 10px; 
+        }
+        .sidebar img { 
+            width: 100%; 
+            height: auto; 
+            border: 3px solid #ccc; 
+            padding: 2px; 
+            border-radius: 5px; 
+        }
+        
+        /* ডান পাশের মেইন কন্টেন্ট */
+        .main-content { 
+            flex: 3; 
+            background: white; 
+            padding: 20px; 
+            border: 1px solid #ddd; 
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        
+        /* নোটিশ বোর্ড টেবিল */
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; }
+        th, td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        th { background-color: #006a4e; color: white; }
+        tr:nth-child(even) { background-color: #f2f2f2; }
+        tr:hover { background-color: #e9f5e9; }
+        
+        footer { background: #222; color: white; text-align: center; padding: 20px; margin-top: 40px; }
+
+        /* রেসপনসিভ (মোবাইলের জন্য) */
+        @media (max-width: 768px) {
+            .container { flex-direction: column; }
+            nav a { float: none; width: 100%; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <h1>তিব্বিয়া হাবিবিয়া কলেজ, ঢাকা
+           (প্রস্তাবিত হাকিম হাবিবুর রহমান কলেজ )
+        </h1>
+        <p>গণপ্রজাতন্ত্রী বাংলাদেশ সরকার ও বাংলাদেশ ইউনানি ও আয়ুর্বেদিক বোর্ড অনুমোদিত</p>
+    </header>
+
+    <!-- নেভিগেশন মেনু -->
+    <nav>
+        <a href="/">হোম</a>
+        <a href="/about">আমাদের সম্পর্কে</a>
+        <a href="/admission">ভর্তি তথ্য</a>
+        <a href="/services">সেবাসমূহ</a>
+        <a href="/gallery">গ্যালারি</a> <!-- নতুন যুক্ত করা হলো -->
+        <a href="/result">ফলাফল</a>
+        <a href="/certificate">সার্টিফিকেট</a>
+        <a href="/admin" style="background: #e74c3c;">অ্যাডমিন</a>
+    </nav>
+
+    <!-- ব্রেকিং নিউজ -->
+    <div class="scrolling-news">
+        <marquee behavior="scroll" direction="left">
+            🔴 তিব্বিয়া হাবিবিয়া কলেজে ২০২৫ শিক্ষাবর্ষে ডিইউএমএস (DUMS)  কোর্সে ভর্তি চলছে... আসন সংখ্যা সীমিত... আজই যোগাযোগ করুন।
+        </marquee>
+    </div>
+
+    <div class="container">
+        <!-- ১. সাইডবার (Sidebar) -->
+        <div class="sidebar">
+            <!-- প্রতিষ্ঠাতা -->
+            <h3 class="sidebar-title">মাননীয় প্রতিষ্ঠাতা</h3>
+            <img src="/images/founder.jpg" alt="Founder Picture" onerror="this.src='https://via.placeholder.com/200x200?text=No+Image'">
+            <div style="text-align:center; margin-top:10px;">
+                <h4 style="margin:0; color:#006a4e;">হাকীম হাবিবুর রহমান </h4>
+                <p style="font-size:13px; color:#555;">প্রতিষ্ঠাতা<br>তিব্বিয়া হাবিবিয়া কলেজ</p>
+            </div>
+
+            <hr style="margin: 20px 0;">
+
+            <!-- অধ্যক্ষ -->
+            <h3 class="sidebar-title" style="background: #2980b9;">অধ্যক্ষ</h3>
+            <img src="/images/principal.jpg" alt="Principal Picture" onerror="this.src='https://via.placeholder.com/200x200?text=No+Image'">
+            <div style="text-align:center; margin-top:10px;">
+                <h4 style="margin:0; color:#2980b9;">হাকীম আ.খ. মাহবুবুর রহমান </h4>
+                <p style="font-size:13px; color:#555;">অধ্যক্ষ<br>তিব্বিয়া হাবিবিয়া কলেজ</p>
+            </div>
+        </div>
+
+        <!-- ২. মেইন কন্টেন্ট (Main Content) -->
+        <div class="main-content">
+            <h2 style="color: #006a4e; border-bottom: 2px solid #f42a41; padding-bottom: 5px;">
+                📢 নোটিশ বোর্ড (Notice Board)
+            </h2>
+            
+            <table>
+                <thead>
+                    <tr>
+                        <th width="75%">বিষয় (Subject)</th>
+                        <th width="25%">প্রকাশের তারিখ</th>
+                    </tr>
+                </thead>
+                <tbody id="notice-table-body">
+                    <!-- জাভাস্ক্রিপ্ট দিয়ে এখানে অটোমেটিক নোটিশ আসবে -->
+                    <tr><td colspan="2" style="text-align:center;">লোড হচ্ছে...</td></tr>
+                </tbody>
+            </table>
+
+            <div style="margin-top: 30px; padding: 20px; background: #fff3cd; border: 1px solid #ffeeba; border-radius: 5px;">
+                <h3 style="margin-top:0;">🎓 জরুরি ঘোষণা</h3>
+                <p>কলেজের সকল ছাত্র-ছাত্রীদের জানানো যাচ্ছে যে, আগামী পরীক্ষার রুটিন এবং রেজাল্ট অনলাইনে পাওয়া যাবে। নিয়মিত ওয়েবসাইট ভিজিট করার অনুরোধ করা হলো।</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ফুটার সেকশন -->
+    <footer style="background: #1a252f; color: white; padding: 30px 0; margin-top: 40px; border-top: 5px solid #d35400;">
+        <div class="container" style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;">
+            
+            
+            <!-- ডেভেলপার প্রোফাইল (আপনার মার্কেটিং এরিয়া) -->
+            <div style="flex: 1; min-width: 300px; background: #2c3e50; padding: 15px; border-radius: 10px; border: 1px solid #006a4e; display: flex; align-items: center; gap: 15px; box-shadow: 0 4px 8px rgba(0,0,0,0.3);">
+                
+                <!-- আপনার ছবি -->
+                <img src="/images/rahim.jpg" alt="Abdur Rahim" style="width: 70px; height: 70px; border-radius: 50%; border: 3px solid #f1c40f; object-fit: cover;">
+                
+                <!-- আপনার তথ্য -->
+                <div style="text-align: left;">
+                    <p style="margin: 0; font-size: 12px; color: #bbb;">কারিগরি সহযোগিতায় ও নির্মাণে:</p>
+                    <h4 style="margin: 3px 0; color: #f1c40f;"> আবদুর রহিম</h4>
+                    <p style="margin: 0; font-size: 12px; font-weight: bold;">সেকশন অফিসার</p>
+                    <p style="margin: 0; font-size: 11px;">বাংলাদেশ ইউনানি ও আয়ুর্বেদিক বোর্ড</p>
+                    
+                    <!-- যোগাযোগের লিংক (মার্কেটিং) -->
+                    <div style="margin-top: 5px;">
+                        <a href="mailto:your-email@example.com" style="color: #3498db; text-decoration: none; font-size: 12px;">✉️ প্রজেক্টের জন্য যোগাযোগ করুন 
+                            মোবাইল নং: ০১৭৮১৮০০৪৯৪
+
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </footer>
+
+    <!-- জাভাস্ক্রিপ্ট (নোটিশ লোড করার জন্য) -->
+    <script>
+        async function loadNotices() {
+            try {
+                const response = await fetch('/api/notices');
+                const data = await response.json();
+                
+                const tableBody = document.getElementById('notice-table-body');
+                tableBody.innerHTML = ''; // লোডিং লেখাটি সরাতে
+
+                if (data.length === 0) {
+                    tableBody.innerHTML = '<tr><td colspan="2" style="text-align:center;">কোনো নোটিশ নেই</td></tr>';
+                    return;
+                }
+
+                data.forEach(notice => {
+                    const dateObj = new Date(notice.date);
+                    // তারিখ বাংলা ফরমেটে (যদি ব্রাউজার সাপোর্ট করে)
+                    const formattedDate = dateObj.toLocaleDateString('bn-BD'); 
+
+                    const row = `<tr>
+                        <td>
+                            <span style="color:#d35400;">➤</span> 
+                            ${notice.title}
+                        </td>
+                        <td>${formattedDate}</td>
+                    </tr>`;
+                    tableBody.innerHTML += row;
+                });
+            } catch (error) {
+                console.error("Error loading notices:", error);
+                document.getElementById('notice-table-body').innerHTML = '<tr><td colspan="2" style="color:red; text-align:center;">নোটিশ লোড করতে সমস্যা হচ্ছে!</td></tr>';
+            }
+        }
+
+        loadNotices();
+    </script>
+</body>
+</html>

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Internship Certificate - Tibbiya Habibiya College</title>
+    <style>
+        body { font-family: 'Times New Roman', serif; background: #eee; text-align: center; margin: 0; }
+        
+        /* মেনুবার */
+        nav { background: #006a4e; padding: 10px; margin-bottom: 20px; }
+        nav a { color: white; margin: 0 15px; text-decoration: none; font-weight: bold; font-family: sans-serif; }
+
+        .search-box { margin: 20px; }
+        input, button { padding: 10px; border: 1px solid #ccc; border-radius: 5px; }
+
+        /* সার্টিফিকেট ডিজাইন */
+        .certificate-container {
+            width: 800px; height: 650px; background: white; padding: 20px; margin: 20px auto;
+            border: 10px solid #006a4e; position: relative;
+            display: none; /* শুরুতে লুকানো */
+        }
+        .inner-border {
+            border: 2px solid #goldenrod; height: 100%; box-sizing: border-box; padding: 20px; position: relative;
+        }
+        
+        /* লোগো ডিজাইন */
+        .cert-logo { width: 100px; height: auto; margin-bottom: 10px; }
+
+        .header { font-size: 32px; font-weight: bold; color: #006a4e; text-transform: uppercase; margin-bottom: 5px; }
+        .sub-header { font-size: 18px; margin-bottom: 20px; color: #555; }
+        
+        .cert-title { 
+            font-size: 40px; font-weight: bold; font-family: 'Edwardian Script ITC', cursive; 
+            color: #d35400; margin: 10px 0; border-bottom: 1px solid #ccc; display: inline-block; padding-bottom: 5px;
+        }
+
+        .content { font-size: 18px; line-height: 1.8; margin-top: 20px; text-align: justify; padding: 0 40px; }
+        .name { font-weight: bold; font-size: 24px; color: #000; text-decoration: underline; }
+        .highlight { font-weight: bold; color: #006a4e; }
+
+        .signatures { margin-top: 60px; display: flex; justify-content: space-between; padding: 0 40px; }
+        .sig-line { border-top: 1px dashed black; width: 200px; padding-top: 5px; font-weight: bold; }
+
+        /* প্রিন্ট বাটন */
+        .print-area-btn { margin-bottom: 50px; }
+
+        @media print {
+            nav, .search-box, .print-area-btn { display: none; }
+            body { background: white; }
+            .certificate-container { display: block !important; border: 5px solid #006a4e; margin: 0; width: 100%; height: 100vh; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a href="/">হোম</a>
+        <a href="/about">আমাদের সম্পর্কে</a>
+        <a href="/admission">ভর্তি তথ্য</a>
+        <a href="/services">সেবাসমূহ</a>
+        <a href="/gallery">গ্যালারি</a> <!-- নতুন যুক্ত করা হলো -->
+        <a href="/result">ফলাফল</a>
+        <a href="/certificate">সার্টিফিকেট</a>
+        <a href="/admin" style="background: #e74c3c;">অ্যাডমিন</a>
+    </nav>
+
+    <div class="search-box">
+        <h3>🎓 ইন্টার্নশিপ সার্টিফিকেট জেনারেটর</h3>
+        <input type="text" id="roll" placeholder="Enter Roll Number">
+        <button onclick="generateCertificate()" style="background:#006a4e; color:white; cursor:pointer;">Generate Certificate</button>
+    </div>
+
+    <!-- সার্টিফিকেট এরিয়া -->
+    <div class="certificate-container" id="cert-box">
+        <div class="inner-border">
+            
+            <!-- ১. লোগো এখানে বসানো হয়েছে -->
+            <img src="/images/logo.jpg" class="cert-logo" alt="College Logo">
+
+            <div class="header">Tibbiya Habibiya College & Hospital, Dhaka</div>
+            <div class="sub-header">Recognized by Bangladesh Unani & Ayurvedic Board</div>
+
+            <div class="cert-title">Certificate of Internship</div>
+
+            <div class="content">
+                This is to certify that <br>
+                <center><span class="name" id="std-name">MD. RAHIM UDDIN</span></center>
+                
+                Son/Daughter of <span id="std-father" class="highlight">...</span> <br>
+                Roll No: <span id="std-roll" class="highlight">...</span>, 
+                Registration No: <span id="std-reg" class="highlight">...</span> <br><br>
+                
+                Has successfully completed his/her <strong>1 Year Internship</strong> training 
+                at Tibbiya Habibiya Hospital from <span class="highlight">January 2025</span> to <span class="highlight">December 2025</span>. <br>
+                
+                We wish him/her every success in life.
+            </div>
+
+            <div class="signatures">
+                <div class="sig-line">Superintendent</div>
+                <div class="sig-line">Principal</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="print-area-btn" id="print-btn" style="display:none;">
+        <button onclick="window.print()" style="background:blue; color:white; padding:10px 20px; border:none; cursor:pointer; font-size:16px; border-radius:5px;">🖨️ Print Certificate</button>
+    </div>
+
+    <script>
+        async function generateCertificate() {
+            const roll = document.getElementById('roll').value;
+            if(!roll) return alert("রোল নম্বর দিন!");
+
+            // ডাটাবেস থেকে তথ্য আনা (যেকোনো এক্সামের রেজাল্ট থেকে নাম নেবে)
+            // আমরা এখানে DUMS Final বা ডিফল্ট সার্চ করছি
+            const res = await fetch(`/api/results/search?roll=${roll}&examName=DUMS Final`); 
+            const data = await res.json();
+
+            if(data.found) {
+                document.getElementById('cert-box').style.display = 'block';
+                document.getElementById('print-btn').style.display = 'block';
+                
+                document.getElementById('std-name').innerText = data.data.studentName;
+                document.getElementById('std-father').innerText = data.data.fatherName || "N/A";
+                document.getElementById('std-roll').innerText = data.data.roll;
+                document.getElementById('std-reg').innerText = data.data.regNo || "N/A";
+            } else {
+                alert("এই রোলের কোনো ছাত্র পাওয়া যায়নি (DUMS Final এ)। দয়া করে এডমিন প্যানেলে রেজাল্ট আপলোড করুন।");
+                document.getElementById('cert-box').style.display = 'none';
+                document.getElementById('print-btn').style.display = 'none';
+            }
+        }
+    </script>
+
+</body>
+</html>
